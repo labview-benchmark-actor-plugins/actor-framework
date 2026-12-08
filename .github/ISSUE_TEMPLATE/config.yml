@@ -6,7 +6,7 @@ contact_links:
     about: "Let us help you if you hit a roadblock!"
 
   - name: 📖 Read the Docs
-    url: https://github.com/ni/labview-icon-editor#labview-icon-editor
+    url: https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/README.md
     about: "Check the documentation for common questions before opening an issue."
 
 issue_templates:
