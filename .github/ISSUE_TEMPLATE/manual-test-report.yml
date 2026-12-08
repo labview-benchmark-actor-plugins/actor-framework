@@ -12,7 +12,7 @@ body:
     id: user_name
     attributes:
       label: "👤 Your GitHub username"
-      description: "Enter your GitHub username."
+      description: "Enter your public GitHub login (LBA uses the filing account). Do not enter an operating-system user name."
       placeholder: "e.g. @octocat"
     validations:
       required: true
@@ -32,7 +32,6 @@ body:
         - "Creating Abstract and Concrete Messages"
         - "Creating Multiple Messages for Actors"
         - "Project Provider Features not Available"
-        - "REQUIRES RT - Testing on RT Targets"
         - "PPL Support"
         - "Create new 'Feedback Evaporative Cooler' project"
         - "Create new 'Actor Framework' project"
@@ -43,11 +42,13 @@ body:
   #  ENVIRONMENT DETAILS
   #────────────────────────────────────────────────────────────────────
   - type: dropdown
-    id: labview_version
+    id: labview_version_used
     attributes:
       label: "🧰 LabVIEW Version Used"
       description: "Select the version of LabVIEW you used to run this test."
       options:
+        - "LabVIEW 2026"
+        - "LabVIEW Community Edition Version 2026 Q1 (64-bit) 26.1.1f1"
         - "LabVIEW 2025 Q3 Beta"
         - "LabVIEW 2025 Q1"
         - "LabVIEW 2024 Q3"
@@ -72,14 +73,13 @@ body:
       required: true
 
   - type: dropdown
-    id: os_used
+    id: operating_system
     attributes:
       label: "🖥️ Operating System"
       description: "Choose which operating system you used for this test run."
       options:
         - "Windows"
         - "Linux"
-        - "Real Time (RT)"
     validations:
       required: true
 
@@ -92,17 +92,18 @@ body:
       value: |
         ## 📋 Test Metadata Reference
 
-        | Title                                                           | Est. Time | Link                                                                                           |
-        |-----------------------------------------------------------------|-----------|------------------------------------------------------------------------------------------------|
-        | Actor Creation                                                 | *20 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713129.md) |
-        | Creating a Standard Message                                    | *20 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713131.md) |
-        | Creating Abstract and Concrete Messages                        | *45 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713132.md) |
-        | Creating Multiple Messages for Actors                          | *20 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713133.md) |
-        | Project Provider Features not Available                        | *5 Min*   | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713134.md) |
-        | REQUIRES RT - Testing on RT Targets                            | *30 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713135.md) |
-        | PPL Support                                                    | *60 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713136.md) |
-        | Create new 'Feedback Evaporative Cooler' project               | *10 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713431.md) |
-        | Create new 'Actor Framework' project                           | *10 Min*  | [View](https://github.com/ni/actor-framework/blob/main/Documentation/Test%20Plan/1713432.md) |
+        Estimates are minutes: the processor converts `20 Min` to the project's NUMBER value `20`. `TBD` stays unset, never zero; no estimate is entered in the report.
+
+        | Title                                            | Est. Time | Link                                                                                                                                                          |
+        |--------------------------------------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+        | Actor Creation                                   | *20 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713129.md) |
+        | Creating a Standard Message                      | *20 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713131.md) |
+        | Creating Abstract and Concrete Messages          | *45 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713132.md) |
+        | Creating Multiple Messages for Actors            | *20 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713133.md) |
+        | Project Provider Features not Available          | *5 Min*   | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713134.md) |
+        | PPL Support                                      | *60 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713136.md) |
+        | Create new 'Feedback Evaporative Cooler' project | *10 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713431.md) |
+        | Create new 'Actor Framework' project             | *10 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713432.md) |
 
   #────────────────────────────────────────────────────────────────────
   #  RESULT
@@ -119,11 +120,28 @@ body:
     validations:
       required: true
 
+  #────────────────────────────────────────────────────────────────────
+  #  STEP RESULTS – one row per catalogued step; LBA fills this table
+  #  • Parsed as plain text; never put "###" in it (it ends the section)
+  #────────────────────────────────────────────────────────────────────
   - type: textarea
-    id: notes
+    id: step_results
+    attributes:
+      label: "📊 Step Results"
+      description: "One row per step: step ID, kind (verify or action), result (verify: pass, fail or blocked; action: done or blocked), loop iterations and the failed iteration, and the relative time of the step marker. LBA fills this table; leave it empty when reporting by hand."
+      placeholder: |
+        | Step ID | Kind | Result | Iterations | Failed iteration | Marker (s) |
+        |---------|------|--------|------------|------------------|------------|
+        | <repo>/<procedure id>/<section>/<step> | verify | pass | | | 12.4 |
+        | <repo>/<procedure id>/<section>/<step> | action | done | 5 | | 30.1 |
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes_or_screenshots_optional
     attributes:
       label: "📝 Notes or Screenshots (optional)"
-      description: "Add details, bugs, or screenshots here if needed. (You can paste images directly into the issue.)"
+      description: "Add redacted details or linked bugs. Remove local paths and operating-system user names. Screenshots may show only LabVIEW, Icon Editor or Actor Framework windows, never the full desktop. Do not include three # characters in a row."
       placeholder: "E.g. Unexpected dialog appeared on step 3..."
     validations:
       required: false
