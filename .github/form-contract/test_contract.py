@@ -188,8 +188,6 @@ class FormContract(unittest.TestCase):
         self.assertIn(parsed.get("notes_or_screenshots_optional"), (None, ""))
 
     def test_real_v5_rt_form_report(self):
-        if self.repo != "actor-framework":
-            self.skipTest("RT is an AF-only form choice, not an LBA catalogue procedure")
         title = "REQUIRES RT - Testing on RT Targets"
         body = (ROOT / CONTRACT / "synthetic-report.md").read_text(encoding="utf-8")
         body = body.split("### 📊 Step Results")[0].replace("\nActor Creation\n", f"\n{title}\n")
@@ -226,8 +224,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--peer", required=True, type=Path)
     cli.add_argument("--parser", required=True, type=Path)
-    cli.add_argument("--repo", type=Path, default=ROOT)
     args = cli.parse_args()
     PEER, PARSER = args.peer.resolve(), args.parser.resolve()
-    ROOT = args.repo.resolve()
     unittest.main(argv=[__file__], verbosity=2)

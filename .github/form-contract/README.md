@@ -108,21 +108,21 @@ python -c "import yaml"
 # Only if the import fails:
 python -m pip install --target .forms-validation\python -r plugins-ie-310-forms\.github\form-contract\requirements.txt
 $env:PYTHONPATH = "$PWD\.forms-validation\python"
-python plugins-af-310-forms\.github\form-contract\test_contract.py --repo plugins-ie-310-forms --peer plugins-af-310-forms --parser .forms-validation\issue-ops-parser
+python plugins-ie-310-forms\.github\form-contract\test_contract.py --peer plugins-af-310-forms --parser .forms-validation\issue-ops-parser
 python plugins-af-310-forms\.github\form-contract\test_contract.py --peer plugins-ie-310-forms --parser .forms-validation\issue-ops-parser
 git -C plugins-ie-310-forms diff --check
 git -C plugins-af-310-forms diff --check
 ```
 
-Use this updated AF harness for both copies: the earlier IE harness inferred
-repository identity from an eight-row AF form, conflating form and catalogue
-cardinality. This runner identifies the copy from its pinned links instead.
-Five test groups for AF; four plus the AF-only RT skip for IE.
+Run each copy's own harness against its peer: four groups for IE and five for AF,
+including AF's hand-filed RT parser regression. Both identify the copy by its
+pinned reference links, not by form cardinality; no cross-repository runner
+override is needed. The previously failing IE paired-config check remains active.
 The harness checks the parser checkout SHA and bundle,
 passes no credentials to it, and removes its local output file in `finally`.
 No network operation occurs during the tests.
 GitHub CI and native testing are **not run**, intentionally, under containment.
 Processor credentials, activation, real report ingestion, default-branch chooser
 acceptance and independent PR review remain separate work.
-The previous exact-head no-CI exception does not cover this follow-up head;
+The previous exact-head no-CI exception does not cover these follow-up heads;
 CI remains NOT RUN, not green, pending the release lead's explicit decision.
