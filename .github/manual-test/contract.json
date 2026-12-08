@@ -1,6 +1,6 @@
 {
   "repository": "actor-framework",
-  "formSha256": "714dabd3007f1690305a3f68d544294784c4b6ecd23d0856a049e62b735a1efe",
+  "formSha256": "98b69af5638fa9d8a83f3f908b67ccb3a9aa12464004b81c93f73c56fe5d5316",
   "fields": [
     {
       "id": "user_name",
@@ -19,6 +19,7 @@
         "Creating Abstract and Concrete Messages",
         "Creating Multiple Messages for Actors",
         "Project Provider Features not Available",
+        "REQUIRES RT - Testing on RT Targets",
         "PPL Support",
         "Create new 'Feedback Evaporative Cooler' project",
         "Create new 'Actor Framework' project"
@@ -93,6 +94,7 @@
     "Creating Abstract and Concrete Messages": 45,
     "Creating Multiple Messages for Actors": 20,
     "Project Provider Features not Available": 5,
+    "REQUIRES RT - Testing on RT Targets": 30,
     "PPL Support": 60,
     "Create new 'Feedback Evaporative Cooler' project": 10,
     "Create new 'Actor Framework' project": 10
