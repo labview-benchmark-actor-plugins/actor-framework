@@ -6,14 +6,18 @@ This packet does not implement either repository's processor issue #2.
 
 ## Frozen scope
 
-| Plugins copy | Source pin | Form procedures |
-|---|---|---|
-| labview-icon-editor | `63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce` | 8 prose + 25 reference = 33 |
-| actor-framework | `0ba286364d9e4544d90c7ba0c134d0626fe90e1e` | 8, excluding RT-only `1713135` |
+| Plugins copy | Source pin | Form procedures | LBA catalogue procedures |
+|---|---|---|---|
+| labview-icon-editor | `63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce` | 8 prose + 25 reference = 33 | 33 |
+| actor-framework | `0ba286364d9e4544d90c7ba0c134d0626fe90e1e` | 9, including RT-only `1713135` | 8, excluding `1713135` |
 
-The current operator packet supersedes the earlier AF issue text retaining RT:
-both forms now offer only Windows and Linux; AF's RT procedure remains untouched
-in the frozen source, but is not offered by this LBA-scoped form.
+AF #1 explicitly requires retaining the RT-only procedure in the form, even
+though LBA's catalogue excludes it. The operator's 8 December clarification is
+**restore-form-only**: restore the ninth choice and its pinned reference/30-minute
+estimate. The earlier claim that an operator packet superseded RT retention was
+an incorrect interpretation, not a prior operator approval. The source procedure
+remains untouched. Windows/Linux choices and every other shared field/option
+remain unchanged; this does not add RT to LBA's catalogue or guided runner.
 IE titles are filename stems. AF titles/estimates retain the pinned reference
 table mapping (procedure identity is the filename, e.g. `1713129`; form option
 is `Actor Creation`). Only test options and reference tables differ between the
@@ -51,7 +55,7 @@ Username uses `parsed_user_name` (public filing GitHub login; never OS username)
 **Approved correction:** Estimate is NUMBER, not the earlier packet's TEXT.
 Strip Markdown emphasis, then `20 Min` becomes numeric `20`. `TBD` means
 **omit the Estimate update**, never text and never zero. All 33 IE rows remain
-TBD until measured under IE #4; AF's eight existing estimates are unchanged.
+TBD until measured under IE #4; AF's nine estimates match the original pinned form.
 Unknown/missing titles or malformed estimates must fail closed, not invent data
 or create replacement project fields. The test helper is an assertion oracle,
 not a processor implementation.
@@ -86,6 +90,9 @@ The tests also exercise Linux with
 `LabVIEW Community Edition Version 2026 Q1 (64-bit) 26.1.1f1`, all three
 result choices, empty optional steps/notes, and every DRS field. They assert
 the actual `GITHUB_OUTPUT` values, including arrays and multiline text.
+An additional synthetic hand-filed AF report selects the RT procedure, leaves
+LBA step results empty, and verifies the parser title plus numeric estimate `30`.
+This proves form/parser compatibility, not LBA execution or catalogue inclusion.
 Do not embed `###` within a field value: the parser treats it as a new section.
 This does not validate project ingestion or the future renderer end-to-end.
 
@@ -101,15 +108,21 @@ python -c "import yaml"
 # Only if the import fails:
 python -m pip install --target .forms-validation\python -r plugins-ie-310-forms\.github\form-contract\requirements.txt
 $env:PYTHONPATH = "$PWD\.forms-validation\python"
-python plugins-ie-310-forms\.github\form-contract\test_contract.py --peer plugins-af-310-forms --parser .forms-validation\issue-ops-parser
+python plugins-af-310-forms\.github\form-contract\test_contract.py --repo plugins-ie-310-forms --peer plugins-af-310-forms --parser .forms-validation\issue-ops-parser
 python plugins-af-310-forms\.github\form-contract\test_contract.py --peer plugins-ie-310-forms --parser .forms-validation\issue-ops-parser
 git -C plugins-ie-310-forms diff --check
 git -C plugins-af-310-forms diff --check
 ```
 
-Four test groups per copy; the harness checks the parser checkout SHA and bundle,
+Use this updated AF harness for both copies: the earlier IE harness inferred
+repository identity from an eight-row AF form, conflating form and catalogue
+cardinality. This runner identifies the copy from its pinned links instead.
+Five test groups for AF; four plus the AF-only RT skip for IE.
+The harness checks the parser checkout SHA and bundle,
 passes no credentials to it, and removes its local output file in `finally`.
 No network operation occurs during the tests.
 GitHub CI and native testing are **not run**, intentionally, under containment.
 Processor credentials, activation, real report ingestion, default-branch chooser
 acceptance and independent PR review remain separate work.
+The previous exact-head no-CI exception does not cover this follow-up head;
+CI remains NOT RUN, not green, pending the release lead's explicit decision.

@@ -32,6 +32,7 @@ body:
         - "Creating Abstract and Concrete Messages"
         - "Creating Multiple Messages for Actors"
         - "Project Provider Features not Available"
+        - "REQUIRES RT - Testing on RT Targets"
         - "PPL Support"
         - "Create new 'Feedback Evaporative Cooler' project"
         - "Create new 'Actor Framework' project"
@@ -101,6 +102,7 @@ body:
         | Creating Abstract and Concrete Messages          | *45 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713132.md) |
         | Creating Multiple Messages for Actors            | *20 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713133.md) |
         | Project Provider Features not Available          | *5 Min*   | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713134.md) |
+        | REQUIRES RT - Testing on RT Targets              | *30 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713135.md) |
         | PPL Support                                      | *60 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713136.md) |
         | Create new 'Feedback Evaporative Cooler' project | *10 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713431.md) |
         | Create new 'Actor Framework' project             | *10 Min*  | [View](https://github.com/labview-benchmark-actor-plugins/actor-framework/blob/0ba286364d9e4544d90c7ba0c134d0626fe90e1e/Documentation/Test%20Plan/1713432.md) |

@@ -17,7 +17,7 @@ import yaml
 PARSER_SHA = "cb7e2e4e5da701aad0e23e718bc4c91d442ca8ba"
 PINS = {
     "labview-icon-editor": ("63cbb6ede12fd3f09ad20b295fd37ade3f24d8ce", "Test/Manual Tests", 33),
-    "actor-framework": ("0ba286364d9e4544d90c7ba0c134d0626fe90e1e", "Documentation/Test Plan", 8),
+    "actor-framework": ("0ba286364d9e4544d90c7ba0c134d0626fe90e1e", "Documentation/Test Plan", 9),
 }
 ROOT = Path(__file__).resolve().parents[2]
 FORMS = Path(".github") / "ISSUE_TEMPLATE"
@@ -40,6 +40,11 @@ def rows(form):
     text = next(item["attributes"]["value"] for item in form["body"] if item["type"] == "markdown")
     return [tuple(cell.strip() for cell in line.strip("|").split("|"))
             for line in text.splitlines() if "[View](" in line]
+
+
+def repository(form):
+    link = rows(form)[0][2]
+    return next(repo for repo in PINS if f"/{repo}/blob/" in link)
 
 
 def minutes(cell):
@@ -85,7 +90,7 @@ class FormContract(unittest.TestCase):
         assert git(PARSER, "rev-parse", "HEAD").decode().strip() == PARSER_SHA
         git(PARSER, "diff", "--exit-code", PARSER_SHA, "--", "dist/index.js")
         cls.form = load(ROOT, "manual-test-report.yml")
-        cls.repo = "actor-framework" if len(rows(cls.form)) == 8 else "labview-icon-editor"
+        cls.repo = repository(cls.form)
         cls.pin, cls.procedures, cls.count = PINS[cls.repo]
 
     def test_paired_forms_and_config(self):
@@ -111,7 +116,7 @@ class FormContract(unittest.TestCase):
                 for url in re.findall(r"https://github\.com/[^)\s]+", text):
                     self.assertTrue(url.startswith("https://github.com/labview-benchmark-actor-plugins/"), url)
             docs = next(item["url"] for item in config["contact_links"] if "Docs" in item["name"])
-            repo = "actor-framework" if len(rows(load(root, "manual-test-report.yml"))) == 8 else "labview-icon-editor"
+            repo = repository(load(root, "manual-test-report.yml"))
             self.assertIn(f"/{repo}/blob/{PINS[repo][0]}/README.md", docs)
 
     def test_catalogue_links_estimates_and_frozen_source(self):
@@ -133,12 +138,14 @@ class FormContract(unittest.TestCase):
             else:
                 self.assertIsInstance(minutes(estimate), int)
         inventory = git(ROOT, "ls-tree", "-r", "--name-only", self.pin, "--", self.procedures).decode().splitlines()
-        expected = [path for path in inventory if path.endswith(".md") and not path.endswith("/1713135.md")]
+        expected = [path for path in inventory if path.endswith(".md")]
         self.assertEqual(sorted(paths), sorted(expected))
         if self.repo == "actor-framework":
+            catalogue = [path for path in paths if not path.endswith("/1713135.md")]
+            self.assertEqual(len(catalogue), 8, "LBA catalogue excludes RT; AF form retains it")
             baseline = rows(yaml.safe_load(git(ROOT, "show", f"{self.pin}:.github/ISSUE_TEMPLATE/manual-test-report.yml")))
             self.assertEqual([(title, estimate) for title, estimate, _ in entries],
-                             [(title, estimate) for title, estimate, link in baseline if "1713135.md" not in link])
+                             [(title, estimate) for title, estimate, _ in baseline])
         changed = git(ROOT, "diff", "--name-only", self.pin).decode().splitlines()
         self.assertTrue(all(path.startswith((".github/ISSUE_TEMPLATE/", ".github/form-contract/")) for path in changed), changed)
 
@@ -180,6 +187,22 @@ class FormContract(unittest.TestCase):
         self.assertIn(parsed.get("step_results"), (None, ""))
         self.assertIn(parsed.get("notes_or_screenshots_optional"), (None, ""))
 
+    def test_real_v5_rt_form_report(self):
+        if self.repo != "actor-framework":
+            self.skipTest("RT is an AF-only form choice, not an LBA catalogue procedure")
+        title = "REQUIRES RT - Testing on RT Targets"
+        body = (ROOT / CONTRACT / "synthetic-report.md").read_text(encoding="utf-8")
+        body = body.split("### 📊 Step Results")[0].replace("\nActor Creation\n", f"\n{title}\n")
+        body += "### 📊 Step Results\n\n_No response_\n\n### 📝 Notes or Screenshots (optional)\n\nSynthetic hand-filed RT report; not an LBA catalogue run."
+        outputs = parse(ROOT, "manual-test-report.yml", body)
+        self.assertIn(title, fields(self.form)["test_id"]["attributes"]["options"])
+        self.assertEqual(json.loads(outputs["parsed_test_id"]), [title])
+        parsed = json.loads(outputs["json"])
+        self.assertIn(parsed.get("step_results"), (None, ""))
+        row = next(row for row in rows(self.form) if row[0] == parsed["test_id"][0])
+        self.assertEqual(minutes(row[1]), 30)
+        self.assertTrue(row[2].endswith("/1713135.md)"))
+
     def test_real_v5_drs_fields(self):
         form = load(ROOT, "drs-finding.yml")
         values = {"kind": "trace-check", "verdict": "warn", "description": "Synthetic finding",
@@ -203,6 +226,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--peer", required=True, type=Path)
     cli.add_argument("--parser", required=True, type=Path)
+    cli.add_argument("--repo", type=Path, default=ROOT)
     args = cli.parse_args()
     PEER, PARSER = args.peer.resolve(), args.parser.resolve()
+    ROOT = args.repo.resolve()
     unittest.main(argv=[__file__], verbosity=2)
