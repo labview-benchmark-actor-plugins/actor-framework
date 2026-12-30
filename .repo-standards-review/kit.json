@@ -1,0 +1,8 @@
+{
+    "schema": "rsr/consumer-kit@1",
+    "exempt_paths": [
+        "Tooling/vs-code/node_modules/**",
+        "Tooling/vs-code/build-packed-project-library/node_modules/**"
+    ],
+    "manifest_url": "https://raw.githubusercontent.com/svelderrainruiz/repo-standards-review-consumer-kit/refs/tags/{tag}/manifests/{tag}.json"
+}
